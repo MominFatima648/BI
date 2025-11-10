@@ -1,0 +1,21 @@
+FirstName = LEFT(library_dataset_random[Author],FIND(" ",library_dataset_random[Author],1)-1)   ------- finding the 1st name
+
+LastName = RIGHT(library_dataset_random[Author],LEN(library_dataset_random[Author])-FIND(" ",library_dataset_random[Author])) ----- finding last name
+
+FindTaylor = IF(CONTAINS(library_dataset_random,library_dataset_random[Author],"Taylor Allen"),"Taylor Allen","Not Found") ----- name find krne wala measures
+
+FindFatima = IF(CONTAINS(library_dataset_random,library_dataset_random[Author],"Fatima"),"Fatima","Not Found") ------ galat naam dhundna hai too
+
+MeasuredCaterory = CALCULATE(COUNTROWS(library_dataset_random),library_dataset_random[Category]="Thriller") -------- koi bhi cheez ka count pata krne ke liye
+
+Order_count=COUNTROWS((RELATEDTABLE(Sales_Q1))) ------- count pata krne ke liye
+
+title and author = library_dataset_random[Title]&" : "&library_dataset_random[Author] ---- ek saath likhne ke liye 2 values ko
+
+placevalue_book_band = SWITCH(TRUE(),library_dataset_random[placevalue_book]<=10,"LOW",library_dataset_random[placevalue_book]<=20,"MEDIUM",library_dataset_random[placevalue_book]<=25,"high") ---- switch eg
+
+rack_division = SWITCH([placevalue_book_band],"HIGH",[Rack]*0.15,"MEDIUM",[Rack]*0.10,"LOW",[Rack]*0.5,0) ----- switch eg
+
+city= LOOKUPVALUE(Customers[City],Customers[CustomerName],Sales_Q1[CustomerName]) ---- lookup ke liye
+
+DEPT_NAME = RELATED(Department[Department_Name]) ---(tble_name[column_name])
